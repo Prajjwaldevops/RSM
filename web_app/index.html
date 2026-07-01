@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="REE Extraction Predictor — A research tool for predicting Rare Earth Element extraction outcomes from coal mine waste rock using an NH4Cl-MgCl2-Na2CO3 hydrothermal system in a batch autoclave reactor.">
+    <meta name="keywords" content="REE, Rare Earth Element, extraction, autoclave, hydrothermal, coal mine, waste rock, prediction, Box-Behnken, DOE">
+    <meta name="author" content="REE Research Lab">
+    <title>REE Extraction Predictor — Autoclave Thermal Reactor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Particle Canvas Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header -->
+    <header id="appHeader">
+        <div class="header-content">
+            <div class="header-badge">⚗️ Research Tool</div>
+            <h1 id="appTitle">REE Extraction Predictor</h1>
+            <p id="appSubtitle">38-Run RSM Design | Coal Mine Waste Rock | 6-Factor System</p>
+            <p class="header-desc">NH₄Cl – MgCl₂ – Na₂CO₃ Hydrothermal System &nbsp;|&nbsp; Batch Autoclave 250 mL</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+
+        <!-- Top Section: Inputs + Results -->
+        <div class="top-grid">
+
+            <!-- Section 1: Parameter Input Panel -->
+            <section id="inputPanel" class="glass-card">
+                <div class="section-header">
+                    <span class="section-icon">⚙️</span>
+                    <h2>Process Parameters</h2>
+                </div>
+
+                <div class="input-group" id="inputGroup_nh4cl">
+                    <div class="input-label-row">
+                        <label for="slider_nh4cl">NH₄Cl Concentration</label>
+                        <div class="input-value-wrap">
+                            <input type="number" id="num_nh4cl" min="0.5" max="2.0" step="0.01" value="1.25" class="num-input">
+                            <span class="unit">M</span>
+                        </div>
+                    </div>
+                    <input type="range" id="slider_nh4cl" min="0.5" max="2.0" step="0.01" value="1.25" class="styled-slider">
+                    <div class="range-labels"><span>0.5</span><span>2.0</span></div>
+                </div>
+
+                <div class="input-group" id="inputGroup_mgcl2">
+                    <div class="input-label-row">
+                        <label for="slider_mgcl2">MgCl₂ Concentration</label>
+                        <div class="input-value-wrap">
+                            <input type="number" id="num_mgcl2" min="0.5" max="2.0" step="0.01" value="1.25" class="num-input">
+                            <span class="unit">M</span>
+                        </div>
+                    </div>
+                    <input type="range" id="slider_mgcl2" min="0.5" max="2.0" step="0.01" value="1.25" class="styled-slider">
+                    <div class="range-labels"><span>0.5</span><span>2.0</span></div>
+                </div>
+
+                <div class="input-group" id="inputGroup_na2co3">
+                    <div class="input-label-row">
+                        <label for="slider_na2co3">Na₂CO₃ Concentration</label>
+                        <div class="input-value-wrap">
+                            <input type="number" id="num_na2co3" min="0.5" max="2.0" step="0.01" value="1.25" class="num-input">
+                            <span class="unit">M</span>
+                        </div>
+                    </div>
+                    <input type="range" id="slider_na2co3" min="0.5" max="2.0" step="0.01" value="1.25" class="styled-slider">
+                    <div class="range-labels"><span>0.5</span><span>2.0</span></div>
+                </div>
+
+                <div class="input-group" id="inputGroup_temp">
+                    <div class="input-label-row">
+                        <label for="slider_temp">Temperature</label>
+                        <div class="input-value-wrap">
+                            <input type="number" id="num_temp" min="150" max="200" step="1" value="175" class="num-input">
+                            <span class="unit">°C</span>
+                        </div>
+                    </div>
+                    <input type="range" id="slider_temp" min="150" max="200" step="1" value="175" class="styled-slider">
+                    <div class="range-labels"><span>150</span><span>200</span></div>
+                </div>
+
+                <div class="input-group" id="inputGroup_time">
+                    <div class="input-label-row">
+                        <label for="slider_time">Reaction Time</label>
+                        <div class="input-value-wrap">
+                            <input type="number" id="num_time" min="60" max="500" step="1" value="280" class="num-input">
+                            <span class="unit">min</span>
+                        </div>
+                    </div>
+                    <input type="range" id="slider_time" min="60" max="500" step="1" value="280" class="styled-slider">
+                    <div class="range-labels"><span>60</span><span>500</span></div>
+                </div>
+
+                <div class="input-group" id="inputGroup_sl">
+                    <div class="input-label-row">
+                        <label for="slider_sl">S/L Ratio</label>
+                        <div class="input-value-wrap">
+                            <input type="number" id="num_sl" min="20" max="40" step="1" value="30" class="num-input">
+                            <span class="unit">mL/g</span>
+                        </div>
+                    </div>
+                    <input type="range" id="slider_sl" min="20" max="40" step="1" value="30" class="styled-slider">
+                    <div class="range-labels"><span>20</span><span>40</span></div>
+                </div>
+
+                <!-- Derived Values -->
+                <div id="derivedValues" class="derived-panel">
+                    <h3>Derived Quantities</h3>
+                    <div class="derived-grid">
+                        <div class="derived-item">
+                            <span class="derived-label">Volume</span>
+                            <span class="derived-val" id="dv_volume">150 mL</span>
+                        </div>
+                        <div class="derived-item">
+                            <span class="derived-label">Sample Mass</span>
+                            <span class="derived-val">5.0 g</span>
+                        </div>
+                        <div class="derived-item">
+                            <span class="derived-label">Wt NH₄Cl</span>
+                            <span class="derived-val" id="dv_wt_nh4cl">—</span>
+                        </div>
+                        <div class="derived-item">
+                            <span class="derived-label">Wt MgCl₂</span>
+                            <span class="derived-val" id="dv_wt_mgcl2">—</span>
+                        </div>
+                        <div class="derived-item">
+                            <span class="derived-label">Wt Na₂CO₃</span>
+                            <span class="derived-val" id="dv_wt_na2co3">—</span>
+                        </div>
+                        <div class="derived-item">
+                            <span class="derived-label">Total Reagent</span>
+                            <span class="derived-val" id="dv_total_reagent">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predict Button -->
+                <button id="predictBtn" type="button">
+                    <span class="btn-text">⚡ Predict Extraction</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </section>
+
+            <!-- Section 2: Prediction Results -->
+            <section id="resultsPanel">
+                <div class="section-header">
+                    <span class="section-icon">📊</span>
+                    <h2>Prediction Results</h2>
+                </div>
+
+                <div class="result-card glass-card" id="resultCard_ree">
+                    <div class="result-card-header">
+                        <span class="result-label">REE Extraction Efficiency</span>
+                        <span class="result-badge">R₁</span>
+                    </div>
+                    <div class="gauge-container" id="gaugeContainer_ree">
+                        <svg viewBox="0 0 200 120" class="gauge-svg" id="gaugeSvg_ree">
+                            <defs>
+                                <linearGradient id="gaugeGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#ff4444"/>
+                                    <stop offset="50%" style="stop-color:#ffaa00"/>
+                                    <stop offset="100%" style="stop-color:#00ff88"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" stroke-linecap="round"/>
+                            <path id="gaugeArc_ree" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 251.33"/>
+                        </svg>
+                        <div class="gauge-value">
+                            <span class="result-number" id="resultVal_ree">0.00</span>
+                            <span class="result-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card glass-card" id="resultCard_r2">
+                    <div class="result-card-header">
+                        <span class="result-label">Leachate Concentration</span>
+                        <span class="result-badge badge-blue">R₂</span>
+                    </div>
+                    <div class="result-big-value">
+                        <span class="result-number" id="resultVal_r2">0.00</span>
+                        <span class="result-unit">mg/L</span>
+                    </div>
+                    <div class="result-bar-track">
+                        <div class="result-bar-fill" id="resultBar_r2"></div>
+                    </div>
+                </div>
+
+                <div class="result-card glass-card" id="resultCard_r3">
+                    <div class="result-card-header">
+                        <span class="result-label">Recovery Percentage</span>
+                        <span class="result-badge badge-emerald">R₃</span>
+                    </div>
+                    <div class="result-big-value">
+                        <span class="result-number" id="resultVal_r3">0.00</span>
+                        <span class="result-unit">%</span>
+                    </div>
+                    <div class="result-bar-track">
+                        <div class="result-bar-fill bar-emerald" id="resultBar_r3"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Section 3: Charts -->
+        <section id="chartsSection">
+            <div class="section-header">
+                <span class="section-icon">📈</span>
+                <h2>Analytical Visualizations</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card glass-card" id="chartCard_radar">
+                    <h3>Factor Contribution Analysis</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-card" id="chartCard_response">
+                    <h3>Response Surface Curve</h3>
+                    <div class="response-controls">
+                        <label for="responseFactor">Vary factor:</label>
+                        <select id="responseFactor" class="styled-select">
+                            <option value="nh4cl">NH₄Cl (M)</option>
+                            <option value="mgcl2">MgCl₂ (M)</option>
+                            <option value="na2co3">Na₂CO₃ (M)</option>
+                            <option value="temp">Temperature (°C)</option>
+                            <option value="time">Time (min)</option>
+                            <option value="sl">S/L Ratio (mL/g)</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="responseChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-card" id="chartCard_bar">
+                    <h3>Current Prediction Summary</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: DOE Matrix Table -->
+        <section id="doeSection" class="glass-card">
+            <div class="section-header">
+                <span class="section-icon">🧪</span>
+                <h2>RSM Experimental Design Matrix</h2>
+                <span class="run-count" id="runCount">38 Runs</span>
+            </div>
+            <p class="section-desc">6-factor RSM design from RSM_Leaching_Updated — 38 experimental runs</p>
+            <div class="table-scroll-container" id="doeTableContainer">
+                <table id="doeTable">
+                    <thead>
+                        <tr>
+                            <th data-col="run" class="sortable" id="th_run">Run #</th>
+                            <th data-col="nh4cl" class="sortable" id="th_nh4cl">NH₄Cl (M)</th>
+                            <th data-col="mgcl2" class="sortable" id="th_mgcl2">MgCl₂ (M)</th>
+                            <th data-col="na2co3" class="sortable" id="th_na2co3">Na₂CO₃ (M)</th>
+                            <th data-col="temp" class="sortable" id="th_temp">T (°C)</th>
+                            <th data-col="time" class="sortable" id="th_time">t (min)</th>
+                            <th data-col="sl" class="sortable" id="th_sl">S/L (mL/g)</th>
+                            <th data-col="vol" class="sortable" id="th_vol">Vol (mL)</th>
+                            <th data-col="wt_nh4cl" class="sortable" id="th_wt_nh4cl">Wt NH₄Cl (g)</th>
+                            <th data-col="wt_mgcl2" class="sortable" id="th_wt_mgcl2">Wt MgCl₂ (g)</th>
+                            <th data-col="wt_na2co3" class="sortable" id="th_wt_na2co3">Wt Na₂CO₃ (g)</th>
+                            <th data-col="total_g" class="sortable" id="th_total_g">Total (g)</th>
+                            <th data-col="ree" class="sortable" id="th_ree">REE%</th>
+                            <th data-col="r2" class="sortable" id="th_r2">R₂ (mg/L)</th>
+                            <th data-col="r3" class="sortable" id="th_r3">R₃ (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doeTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: Actual Data Entry -->
+        <section id="actualDataSection" class="glass-card">
+            <div class="section-header">
+                <span class="section-icon">🔬</span>
+                <h2>Experimental Validation</h2>
+            </div>
+            <p class="section-desc">Enter actual experimental results to compare against model predictions. Input values for each DOE run, then click "Calculate Metrics" to evaluate model accuracy.</p>
+
+            <div class="actual-controls">
+                <button id="loadSampleDataBtn" class="secondary-btn" type="button">Load Sample Data</button>
+                <button id="clearActualDataBtn" class="secondary-btn danger-btn" type="button">Clear All</button>
+                <button id="calcMetricsBtn" class="primary-btn" type="button">📐 Calculate Metrics</button>
+            </div>
+
+            <div class="table-scroll-container" id="actualTableContainer">
+                <table id="actualTable">
+                    <thead>
+                        <tr>
+                            <th id="ath_run">Run #</th>
+                            <th id="ath_nh4cl">NH₄Cl (M)</th>
+                            <th id="ath_mgcl2">MgCl₂ (M)</th>
+                            <th id="ath_na2co3">Na₂CO₃ (M)</th>
+                            <th id="ath_temp">T (°C)</th>
+                            <th id="ath_time">t (min)</th>
+                            <th id="ath_sl">S/L</th>
+                            <th id="ath_pred_ree">Pred REE%</th>
+                            <th id="ath_act_ree">Actual REE%</th>
+                            <th id="ath_pred_r2">Pred R₂</th>
+                            <th id="ath_act_r2">Actual R₂</th>
+                            <th id="ath_pred_r3">Pred R₃</th>
+                            <th id="ath_act_r3">Actual R₃</th>
+                        </tr>
+                    </thead>
+                    <tbody id="actualTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Metrics Display -->
+            <div id="metricsPanel" class="metrics-panel hidden">
+                <h3>Model Performance Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card glass-card" id="metricCard_ree">
+                        <h4>REE % (R₁)</h4>
+                        <div class="metric-row"><span>MAE</span><span id="metric_ree_mae">—</span></div>
+                        <div class="metric-row"><span>RMSE</span><span id="metric_ree_rmse">—</span></div>
+                        <div class="metric-row"><span>R²</span><span id="metric_ree_r2">—</span></div>
+                    </div>
+                    <div class="metric-card glass-card" id="metricCard_r2resp">
+                        <h4>R₂ (mg/L)</h4>
+                        <div class="metric-row"><span>MAE</span><span id="metric_r2_mae">—</span></div>
+                        <div class="metric-row"><span>RMSE</span><span id="metric_r2_rmse">—</span></div>
+                        <div class="metric-row"><span>R²</span><span id="metric_r2_r2">—</span></div>
+                    </div>
+                    <div class="metric-card glass-card" id="metricCard_r3resp">
+                        <h4>R₃ (%)</h4>
+                        <div class="metric-row"><span>MAE</span><span id="metric_r3_mae">—</span></div>
+                        <div class="metric-row"><span>RMSE</span><span id="metric_r3_rmse">—</span></div>
+                        <div class="metric-row"><span>R²</span><span id="metric_r3_r2">—</span></div>
+                    </div>
+                </div>
+                <div class="comparison-chart-wrap">
+                    <h3>Predicted vs Actual</h3>
+                    <div class="comparison-charts-grid">
+                        <div class="chart-wrapper"><canvas id="comparisonChart_ree"></canvas></div>
+                        <div class="chart-wrapper"><canvas id="comparisonChart_r2"></canvas></div>
+                        <div class="chart-wrapper"><canvas id="comparisonChart_r3"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="appFooter">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-icon">🔬</span>
+                <span>Powered by <strong>Physics-Informed Random Forest</strong></span>
+            </div>
+            <p class="footer-citation">Citation: <em>[Author et al., "REE Extraction from Coal Mine Waste Rock via NH₄Cl-MgCl₂-Na₂CO₃ Hydrothermal Processing," Journal, Year]</em></p>
+            <p class="footer-copy">© 2026 REE Research Lab. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
